@@ -31,6 +31,7 @@ function AjaxCheckTwoStepVerification(param) {
                     buttons: {
                         verify: function () {
                             var code = this.$content.find('.code').val();
+                            var csrftoken = $("input[name='csrfmiddlewaretoken']").val();
                             if (!code) {
                                 $.alert('provide a valid code');
                                 return false;
@@ -42,7 +43,7 @@ function AjaxCheckTwoStepVerification(param) {
                                 async: true,
                                 data: param['form'].serialize() + "&code=" + code,
                                 beforeSend: function (xhr) {
-                                    xhr.setRequestHeader("X-CSRFToken", $.cookie('csrftoken'));
+                                    xhr.setRequestHeader("X-CSRFToken", csrftoken);
                                 },
                                 success: function (data) {
                                     if (!data.is_valid) {
